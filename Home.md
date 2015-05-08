@@ -27,6 +27,7 @@ Creating AD in the admob account,
 ## Banner Ad
 
 Add this to your xml 
+
 ` <com.google.android.gms.ads.AdView
         android:id="@+id/adMob"
         ads:adSize="BANNER"
@@ -38,10 +39,9 @@ Add this to your xml
 Add this to your java file. 
 
 `AdView adView = (AdView) findViewById(R.id.adMob);
-        
-final TelephonyManager tm = (TelephonyManager) getBaseContext().getSystemService(Context.TELEPHONY_SERVICE);
+        final TelephonyManager tm = (TelephonyManager) getBaseContext().getSystemService(Context.TELEPHONY_SERVICE);`
 
-        String deviceid = tm.getDeviceId();
+        `String deviceid = tm.getDeviceId();
 
         AdRequest adRequest = new AdRequest.Builder()
                 .addTestDevice(AdRequest.DEVICE_ID_EMULATOR)// This is for emulators
@@ -50,7 +50,28 @@ final TelephonyManager tm = (TelephonyManager) getBaseContext().getSystemService
                 .build();
         adView.loadAd(adRequest);`
 
-
-
-
 ## Interstitial Ad
+
+Add this code to your JAVA file. 
+
+`interstitial = new InterstitialAd(this);
+        // Insert the Ad Unit ID
+        interstitial.setAdUnitId("ca-app-pub-XXXXXXXX");
+
+
+        // Request for Ads
+        AdRequest adRequest = new AdRequest.Builder()
+                // Add a test device to show Test Ads
+                .addTestDevice(AdRequest.DEVICE_ID_EMULATOR)
+                .addTestDevice(deviceid)
+                .build();
+
+
+        // Load ads into Interstitial Ads
+        interstitial.loadAd(adRequest);`
+
+
+Enjoy! Happy coding :) 
+
+        
+   
